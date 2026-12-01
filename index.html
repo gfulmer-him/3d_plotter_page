@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Flexible 3D Equation Plotter</title>
   <style>
+    :root {
+      --page-bg: #ffffff;
+      --text-color: #222222;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page-bg: #1c1c1c;
+        --text-color: #e6e6e6;
+      }
+    }
+    html { background-color: var(--page-bg); }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       max-width: 1000px;
       margin: 20px auto;
       padding: 0 20px;
-      color: #222;
+      color: var(--text-color);
     }
     .controls {
       display: flex;
@@ -21,6 +32,7 @@
       border-radius: 8px;
       margin-bottom: 12px;
       align-items: flex-end;
+      color: #222;
     }
     .control-group { display: flex; flex-direction: column; }
     .control-group.wide { flex-grow: 1; min-width: 260px; }
