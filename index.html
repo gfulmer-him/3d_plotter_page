@@ -297,21 +297,23 @@
         ctx.stroke();
       }
 
-      const origin = project(-1, -1, -1, w, h);
-      const xEnd = project(1.15, -1, -1, w, h);
-      const yEnd = project(-1, 1.15, -1, w, h);
-      const zEnd = project(-1, -1, 1.15, w, h);
+      const origin = project(normX(0), normY(0), -1, w, h);
+      const xStart = project(-1, normY(0), -1, w, h);
+      const xEnd = project(1.15, normY(0), -1, w, h);
+      const yStart = project(normX(0), -1, -1, w, h);
+      const yEnd = project(normX(0), 1.15, -1, w, h);
+      const zEnd = project(normX(0), normY(0), 1.15, w, h);
 
       ctx.lineWidth = 2;
       ctx.font = 'bold 14px sans-serif';
 
       ctx.strokeStyle = '#d73a49';
-      ctx.beginPath(); ctx.moveTo(origin.sx, origin.sy); ctx.lineTo(xEnd.sx, xEnd.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xStart.sx, xStart.sy); ctx.lineTo(xEnd.sx, xEnd.sy); ctx.stroke();
       ctx.fillStyle = '#d73a49';
       ctx.fillText(`${xLabel} [${minVal}..${maxVal}]`, xEnd.sx + 6, xEnd.sy);
 
       ctx.strokeStyle = '#28a745';
-      ctx.beginPath(); ctx.moveTo(origin.sx, origin.sy); ctx.lineTo(yEnd.sx, yEnd.sy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(yStart.sx, yStart.sy); ctx.lineTo(yEnd.sx, yEnd.sy); ctx.stroke();
       ctx.fillStyle = '#28a745';
       ctx.fillText(`${yLabel} [${minVal}..${maxVal}]`, yEnd.sx + 6, yEnd.sy);
 
